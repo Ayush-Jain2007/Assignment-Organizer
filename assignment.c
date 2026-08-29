@@ -2,11 +2,11 @@
 #include <string.h>
 #include "assignment.h"
 
-void addAssignment(Assignment assignments[], int *count) {
+int addAssignment(Assignment assignments[], int *count) {
 
     if (*count >= MAX_ASSIGNMENTS) {
         printf("Assignment limit reached!\n");
-        return;
+        return 0;
     }
 
     Assignment *a = &assignments[*count];
@@ -33,6 +33,7 @@ void addAssignment(Assignment assignments[], int *count) {
     (*count)++;
 
     printf("\nAssignment added successfully!\n");
+    return 1;
 }
 
 void viewAssignments(Assignment assignments[], int count) {
@@ -124,11 +125,11 @@ void searchAssignment(Assignment assignments[], int count) {
     printf("\nAssignment with ID %d not found.\n", id);
 }
 
-void updateAssignment(Assignment assignments[], int count) {
+int updateAssignment(Assignment assignments[], int count) {
 
     if (count == 0) {
         printf("\nNo assignments found.\n");
-        return;
+        return 0;
     }
 
     int id;
@@ -161,18 +162,19 @@ void updateAssignment(Assignment assignments[], int count) {
 
             printf("\nAssignment updated successfully!\n");
 
-            return;
+            return 1;
         }
     }
 
     printf("\nAssignment with ID %d not found.\n", id);
+    return 0;
 }
 
-void deleteAssignment(Assignment assignments[], int *count) {
+int deleteAssignment(Assignment assignments[], int *count) {
 
     if (*count == 0) {
         printf("\nNo assignments found.\n");
-        return;
+        return 0;
     }
 
     int id;
@@ -196,20 +198,21 @@ void deleteAssignment(Assignment assignments[], int *count) {
 
             printf("\nAssignment deleted successfully!\n");
 
-            break;
+            return 1;
         }
     }
 
     if (!found) {
         printf("\nAssignment with ID %d not found.\n", id);
+        return 0;
     }
 }
 
-void markCompleted(Assignment assignments[], int count) {
+int markCompleted(Assignment assignments[], int count) {
 
     if (count == 0) {
         printf("\nNo assignments found.\n");
-        return;
+        return 0;
     }
 
     int id;
@@ -223,15 +226,16 @@ void markCompleted(Assignment assignments[], int count) {
 
             if (assignments[i].completed == 1) {
                 printf("\nAssignment is already completed.\n");
-                return;
+                return 1;
             }
 
             assignments[i].completed = 1;
 
             printf("\nAssignment marked as completed!\n");
-            return;
+            return 1;
         }
     }
 
     printf("\nAssignment with ID %d not found.\n", id);
+    return 0;
 }

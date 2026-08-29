@@ -6,7 +6,7 @@ This project is being developed incrementally, with the goal of eventually turni
 
 ## 🚀 Current Version
 
-**v1.0.0 — Basic Assignment Manager**
+**v2.0.0 — Persistent Storage**
 
 ### Features
 
@@ -19,13 +19,16 @@ This project is being developed incrementally, with the goal of eventually turni
 * ⭐ Assignment priority levels
 * 📅 Assignment deadlines
 * 📝 Assignment descriptions
+* 💾 Persistent assignment storage
+* 📂 Load assignments automatically on startup
+* 🔄 Save changes automatically
 
 ## 🛠️ Technologies
 
 * **Language:** C
 * **Compiler:** GCC
 * **Platform:** Windows / Linux / macOS
-* **Storage:** In-memory (Version 1)
+* **Storage:** Binary file storage
 
 ## 📁 Project Structure
 
@@ -41,13 +44,16 @@ Assignment Organizer/
 │   ├── utils.c
 │   └── utils.h
 │
+├── data/
+│   └── assignments.dat
+│
 ├── frontend/
 │   └── (Coming in a future version)
 │
 └── README.md
 ```
 
-> `file.c`, `file.h`, `utils.c`, and `utils.h` are reserved for functionality that will be introduced in future versions.
+> `utils.c` and `utils.h` are reserved for functionality that will be introduced in future versions.
 
 ## ⚙️ How to Run
 
@@ -63,13 +69,13 @@ cd "Assignment Organizer"
 From the backend directory:
 
 ```bash
-gcc main.c assignment.c -o assignment_organizer
+gcc main.c assignment.c file.c -o assignment_organizer
 ```
 
 On Windows:
 
 ```bash
-gcc main.c assignment.c -o assignment_organizer.exe
+gcc main.c assignment.c file.c -o assignment_organizer.exe
 ```
 
 ### 3. Run
@@ -103,19 +109,36 @@ Linux/macOS:
 
 Each assignment currently stores:
 
-| Field       | Description                  |
-| ----------- | ---------------------------- |
-| ID          | Unique assignment identifier |
-| Title       | Assignment name              |
-| Subject     | Subject/course               |
-| Description | Assignment details           |
-| Deadline    | Due date                     |
-| Priority    | High, Medium, or Low         |
-| Status      | Pending or Completed         |
+| Field       | Description           |
+| ----------- | --------------------- |
+| ID          | Assignment identifier |
+| Title       | Assignment name       |
+| Subject     | Subject/course        |
+| Description | Assignment details    |
+| Deadline    | Due date              |
+| Priority    | High, Medium, or Low  |
+| Status      | Pending or Completed  |
+
+## 💾 Data Persistence
+
+Starting from **v2.0.0**, assignments are stored permanently in:
+
+```text
+data/assignments.dat
+```
+
+The application:
+
+1. Loads existing assignments when it starts.
+2. Keeps assignments in memory while running.
+3. Saves changes after successful operations.
+4. Restores the assignments the next time the application starts.
+
+The project currently uses **binary file storage** with C's `fread()` and `fwrite()` functions.
 
 ## 🧠 Concepts Practiced
 
-This project is also being used to strengthen C programming and DSA fundamentals.
+### C Programming
 
 * Structures
 * Arrays of structures
@@ -124,7 +147,14 @@ This project is also being used to strengthen C programming and DSA fundamentals
 * Header files
 * Modular programming
 * String handling
+* File handling
+* Binary files
+* Error handling
+
+### DSA
+
 * Linear search
+* Array traversal
 * Array manipulation
 * Basic CRUD operations
 
@@ -139,12 +169,14 @@ This project is also being used to strengthen C programming and DSA fundamentals
 * [x] Delete assignment
 * [x] Mark assignment as completed
 
-### v2.0.0 — Persistent Storage
+### v2.0.0 — Persistent Storage ✅
 
-* [ ] Save assignments to files
-* [ ] Load assignments on startup
-* [ ] Automatic data persistence
-* [ ] File error handling
+* [x] Save assignments to files
+* [x] Load assignments on startup
+* [x] Automatic data persistence
+* [x] File error handling
+* [x] Binary file storage
+* [x] Validate file read/write operations
 
 ### v3.0.0 — Search, Filter & Sorting
 
@@ -207,4 +239,4 @@ The long-term goal is to evolve this simple C program into a **full-stack Assign
 
 This project is being developed incrementally, with each version introducing new programming and computer science concepts.
 
-**Current status:** `v1.0.0 — Basic Assignment Manager`
+**Current status:** `v2.0.0 — Persistent Storage`

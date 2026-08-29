@@ -13,11 +13,11 @@ typedef struct {
     int completed;
 } Assignment;
 
-void addAssignment(Assignment assignments[], int *count);
+int addAssignment(Assignment assignments[], int *count);
 void viewAssignments(Assignment assignments[], int count);
 void searchAssignment(Assignment assignments[], int count);
-void updateAssignment(Assignment assignments[], int count);
-void deleteAssignment(Assignment assignments[], int *count);
-void markCompleted(Assignment assignments[], int count);
+int updateAssignment(Assignment assignments[], int count);
+int deleteAssignment(Assignment assignments[], int *count);
+int markCompleted(Assignment assignments[], int count);
 
 #endif
